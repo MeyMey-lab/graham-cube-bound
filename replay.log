@@ -1,0 +1,52 @@
+PASS: 3 central boxes and 12 additional boxes. All 101 representatives and shared ordered labels agree.
+groups 3528
+groups 3528
+200
+400
+200
+600
+400
+800
+600
+1000
+1200
+800
+1400
+1000
+1600
+1200
+1800
+1400
+2000
+1600
+1800
+2200
+2000
+2400
+2200
+2600
+2800
+2400
+3000
+2600
+3200
+2800
+3400
+3000
+3200
+3400
+{
+  h: 52646479370912n,
+  c: 220584384300616n,
+  k: 5253118318314906563827813575338n,
+  m: 273275466044589249334650706794690651498218327278311206n
+}
+'Graham.Moment.wingScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Moment.unscale' depends on axioms: [propext, Quot.sound]
+'Graham.Moment.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Moment.fourChoices' depends on axioms: [propext]
+'Graham.Moment.quarter' depends on axioms: [propext, Quot.sound]
+'Graham.Moment.numeric' does not depend on any axioms
+'Graham.Moment.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Moment.from_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Moment checks passed

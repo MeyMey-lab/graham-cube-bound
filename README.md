@@ -1,14 +1,22 @@
 # graham-cube-bound
 
+**Eiki Suzuki** · [Updated preprint](UPDATE.md) · [Lean checks](Moment.lean) · [Reproduction archives](reproduction/)
+
+The updated computer-assisted argument gives $N^* < 2^{2^{2530}}$ for arbitrary two-colourings of the edges on binary cube vertices. It uses paired extraction and a mixed moment estimate for shared horizontal colours. This is a preprint with **partial Lean formalization**. See the [verification scope](UPDATE.md#4-verification) and [correction](ERRATA.md).
+
+To check the new numerical implications with Lean 4.24.0 run `lean -j 3 -s 65536 Moment.lean`. For the new enumeration, extract the three archives side by side and run `bash moment/replay.sh` inside graham-2530. The original proof and its verification instructions follow.
+
+## Original version
+
 **Eiki Suzuki** · [Research preprint](PAPER.md) · [Lean source](CrossClasses.lean)
 
 The preprint gives a computer-assisted argument for $N^* < 2^{2^{33678}}$ in Graham's coplanar clique problem for arbitrary two-colourings of all edges on binary cube vertices.
 
-## Scope
+### Original scope
 
 This is a preprint with **partial Lean formalization**. The numerical implications in Lean, the finite computations and the mathematical reduction in the paper have distinct verification requirements. Running Lean alone does not establish the stated theorem. See the [paper](PAPER.md) for the reduction and its assumptions. The finite checks use 14 CNFs and independent LRAT verification.
 
-## Reproduction
+### Original reproduction
 
 Use a little-endian x86-64 Linux environment with Bash, GNU coreutils, tar, gzip, sed, grep, cmp, Node.js 20+, g++ with C++17 and Lean 4.24.0 (standard library, pinned by lean-toolchain). Put [CaDiCaL](https://github.com/arminbiere/cadical) 3.1.0 (reference revision `e4d9bd93af444c6575a908a24da2c4130cb2a1c7`) and [lrat-trim](https://github.com/arminbiere/lrat-trim) 0.2.1-rc3 on PATH. Overrides SOLVER, CHECKER, NODE, LEAN and CXX should be absolute executable paths.
 
