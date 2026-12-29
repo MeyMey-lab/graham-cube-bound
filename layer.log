@@ -1,0 +1,14 @@
+'Graham.Layer.aligned' depends on axioms: [propext, Quot.sound]
+'Graham.Layer.layerRect' depends on axioms: [propext, Quot.sound]
+'Graham.Layer.degrees' does not depend on any axioms
+'Graham.Layer.wingScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Layer.unscale' depends on axioms: [propext, Quot.sound]
+'Graham.Layer.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Layer.fourChoices' depends on axioms: [propext]
+'Graham.Layer.quarter' depends on axioms: [propext, Quot.sound]
+'Graham.Layer.balance' depends on axioms: [propext, Quot.sound]
+'Graham.Layer.gapOK' does not depend on any axioms
+'Graham.Layer.budgetOK' does not depend on any axioms
+'Graham.Layer.numeric' does not depend on any axioms
+'Graham.Layer.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Layer.from_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]

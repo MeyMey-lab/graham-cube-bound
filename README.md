@@ -1,10 +1,18 @@
 # graham-cube-bound
 
-**Eiki Suzuki** · [Current supplement](BALANCED.md) · [Lean checks](Balanced.lean) · [Reproduction archives](reproduction/)
+**Eiki Suzuki** · [Current supplement](LAYER.md) · [Lean checks](Layer.lean) · [Integer comparison](limit.cjs) · [Reproduction archives](reproduction/)
 
-The current computer-assisted bound is $N^* < 2^{2^{2497}}$. Choosing the global colour naming and five directions simultaneously increases the guaranteed eligible fraction ninefold. The extraction also uses fewer labels and smaller free grids. This is a preprint with partial Lean formalization. See [verification scope](BALANCED.md#checks) and [correction](ERRATA.md).
+The current computer-assisted bound is $N^* < 2^{2^{2318}}$ for arbitrary two-colourings of the edges of the complete graph on binary cube vertices. A single constant-weight layer supports two systems of rows and columns. [Section 5](LAYER.md#5-how-far-does-this-certificate-go) determines the minimum integer exponent for the specified estimates. This preprint has **partial Lean formalization**. See [verification scope](LAYER.md#6-verification-scope) and [correction](ERRATA.md).
 
-Run `lean -j 3 -s 65536 Balanced.lean` with Lean 4.24.0 for the current Lean portion. Earlier versions and their checks follow.
+Run `lean -j 3 -s 65536 Layer.lean` with Lean 4.24.0 and `node limit.cjs` with Node.js 24. The unchanged finite dependencies use the [earlier verification instructions](UPDATE.md#4-verification).
+
+## Previous supplement (2497)
+
+**Eiki Suzuki** · [2497 supplement](BALANCED.md) · [Lean checks](Balanced.lean) · [Reproduction archives](reproduction/)
+
+This supplement gives $N^* < 2^{2^{2497}}$. Choosing the global colour naming and five directions simultaneously increases the guaranteed eligible fraction ninefold. The extraction also uses fewer labels and smaller free grids. This is a preprint with partial Lean formalization. See [verification scope](BALANCED.md#checks) and [correction](ERRATA.md).
+
+Run `lean -j 3 -s 65536 Balanced.lean` with Lean 4.24.0 for the 2497 Lean portion. Earlier versions and their checks follow.
 
 ## Previous supplement (2530)
 
