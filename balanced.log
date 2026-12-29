@@ -1,0 +1,10 @@
+'Graham.Moment.wingScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Moment.unscale' depends on axioms: [propext, Quot.sound]
+'Graham.Moment.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Moment.fourChoices' depends on axioms: [propext]
+'Graham.Moment.quarter' depends on axioms: [propext, Quot.sound]
+'Graham.Moment.balance' depends on axioms: [propext, Quot.sound]
+'Graham.Moment.gridSize' depends on axioms: [propext, Quot.sound]
+'Graham.Moment.numeric' does not depend on any axioms
+'Graham.Moment.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Moment.from_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]

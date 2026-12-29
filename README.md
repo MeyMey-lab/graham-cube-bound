@@ -1,5 +1,13 @@
 # graham-cube-bound
 
+**Eiki Suzuki** · [Current supplement](BALANCED.md) · [Lean checks](Balanced.lean) · [Reproduction archives](reproduction/)
+
+The current computer-assisted bound is $N^* < 2^{2^{2497}}$. Choosing the global colour naming and five directions simultaneously increases the guaranteed eligible fraction ninefold. The extraction also uses fewer labels and smaller free grids. This is a preprint with partial Lean formalization. See [verification scope](BALANCED.md#checks) and [correction](ERRATA.md).
+
+Run `lean -j 3 -s 65536 Balanced.lean` with Lean 4.24.0 for the current Lean portion. Earlier versions and their checks follow.
+
+## Previous supplement (2530)
+
 **Eiki Suzuki** · [Updated preprint](UPDATE.md) · [Lean checks](Moment.lean) · [Reproduction archives](reproduction/)
 
 The updated computer-assisted argument gives $N^* < 2^{2^{2530}}$ for arbitrary two-colourings of the edges on binary cube vertices. It uses paired extraction and a mixed moment estimate for shared horizontal colours. This is a preprint with **partial Lean formalization**. See the [verification scope](UPDATE.md#4-verification) and [correction](ERRATA.md).
