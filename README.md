@@ -1,8 +1,16 @@
 # graham-cube-bound
 
-**Eiki Suzuki** · [Current supplement](LAYER.md) · [Lean checks](Layer.lean) · [Integer comparison](limit.cjs) · [Reproduction archives](reproduction/)
+**Eiki Suzuki** · [Current supplement](PARALLEL.md) · [Lean checks](Parallel.lean) · [Integer verifier](parallel.cjs) · [Reproduction archives](reproduction/)
 
-The current computer-assisted bound is $N^* < 2^{2^{2318}}$ for arbitrary two-colourings of the edges of the complete graph on binary cube vertices. A single constant-weight layer supports two systems of rows and columns. [Section 5](LAYER.md#5-how-far-does-this-certificate-go) determines the minimum integer exponent for the specified estimates. This preprint has **partial Lean formalization**. See [verification scope](LAYER.md#6-verification-scope) and [correction](ERRATA.md).
+The current computer-assisted bound is $N^* < 2^{2^{2206}}$ for arbitrary two-colourings of the edges of the complete graph on binary cube vertices. Counting parallel edges gives a two-point estimate for selecting the central edge. It replaces the four-corner estimate used in the previous certificate. This preprint has **partial Lean formalization**. See [verification scope](PARALLEL.md#4-verification-and-limitations) and [correction](ERRATA.md).
+
+Run `lean -j 3 -s 65536 Parallel.lean` with Lean 4.24.0 and `node parallel.cjs` with Node.js 24. The unchanged finite dependencies use the [earlier verification instructions](UPDATE.md#4-verification).
+
+## Previous supplement (2318)
+
+**Eiki Suzuki** · [2318 supplement](LAYER.md) · [Lean checks](Layer.lean) · [Integer comparison](limit.cjs) · [Reproduction archives](reproduction/)
+
+This supplement gives $N^* < 2^{2^{2318}}$ for arbitrary two-colourings of the edges of the complete graph on binary cube vertices. A single constant-weight layer supports two systems of rows and columns. [Section 5](LAYER.md#5-how-far-does-this-certificate-go) determines the minimum integer exponent for the specified estimates. This preprint has **partial Lean formalization**. See [verification scope](LAYER.md#6-verification-scope) and [correction](ERRATA.md).
 
 Run `lean -j 3 -s 65536 Layer.lean` with Lean 4.24.0 and `node limit.cjs` with Node.js 24. The unchanged finite dependencies use the [earlier verification instructions](UPDATE.md#4-verification).
 
