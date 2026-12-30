@@ -1,0 +1,18 @@
+'Graham.Cover.aligned' depends on axioms: [propext, Quot.sound]
+'Graham.Cover.layerRect' depends on axioms: [propext, Quot.sound]
+'Graham.Cover.degrees' does not depend on any axioms
+'Graham.Cover.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Cover.parallelCap' depends on axioms: [propext, Quot.sound]
+'Graham.Cover.sumCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Cover.localCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Cover.wingScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Cover.unscale' depends on axioms: [propext, Quot.sound]
+'Graham.Cover.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Cover.fourChoices' depends on axioms: [propext]
+'Graham.Cover.quarter' depends on axioms: [propext, Quot.sound]
+'Graham.Cover.balance' depends on axioms: [propext, Quot.sound]
+'Graham.Cover.gapOK' does not depend on any axioms
+'Graham.Cover.budgetOK' does not depend on any axioms
+'Graham.Cover.numeric' does not depend on any axioms
+'Graham.Cover.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Cover.from_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]

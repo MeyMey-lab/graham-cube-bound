@@ -1,8 +1,14 @@
 # graham-cube-bound
 
-**Eiki Suzuki** · [Current supplement](PARALLEL.md) · [Lean checks](Parallel.lean) · [Integer verifier](parallel.cjs) · [Reproduction archives](reproduction/)
+**Eiki Suzuki** · [Current supplement](COVER.md) · [Lean checks](Cover.lean) · [Integer verifier](cover.cjs) · [Reproduction archives](reproduction/)
 
-The current computer-assisted bound is $N^* < 2^{2^{2206}}$ for arbitrary two-colourings of the edges of the complete graph on binary cube vertices. Counting parallel edges gives a two-point estimate for selecting the central edge. It replaces the four-corner estimate used in the previous certificate. This preprint has **partial Lean formalization**. See [verification scope](PARALLEL.md#4-verification-and-limitations) and [correction](ERRATA.md).
+The current computer-assisted bound is $N^* < 2^{2^{2203}}$ for arbitrary two-colourings of the edges of the complete graph on binary cube vertices. A checked cover of 83 signed candidates improves the guaranteed density in the parallel-edge argument. The preprint has **partial Lean formalization**. See [verification instructions](COVER.md#3-verification) and [correction](ERRATA.md).
+
+## Previous supplement (2206)
+
+**Eiki Suzuki** · [2206 supplement](PARALLEL.md) · [Lean checks](Parallel.lean) · [Integer verifier](parallel.cjs) · [Reproduction archives](reproduction/)
+
+The previous computer-assisted bound was $N^* < 2^{2^{2206}}$ for arbitrary two-colourings of the edges of the complete graph on binary cube vertices. Counting parallel edges gives a two-point estimate for selecting the central edge. It replaces the four-corner estimate used in the previous certificate. This preprint has **partial Lean formalization**. See [verification scope](PARALLEL.md#4-verification-and-limitations) and [correction](ERRATA.md).
 
 Run `lean -j 3 -s 65536 Parallel.lean` with Lean 4.24.0 and `node parallel.cjs` with Node.js 24. The unchanged finite dependencies use the [earlier verification instructions](UPDATE.md#4-verification).
 
