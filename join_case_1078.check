@@ -1,0 +1,18 @@
+c LRAT-TRIM Version 0.2.1-rc3 trims LRAT proofs
+c Copyright (c) 2023-2026 A. Biere, F. Pollitt, Univ. Freiburg
+c reading CNF and LRAT files
+c forward checking all clauses without trimming proof
+c reading CNF from 'join_case_1078.cnf'
+c found 'p cnf 2549 25997' header
+c parsed CNF with 25997 added clauses
+c parsing original CNF took 0.00 seconds and needed 4 MB memory
+c reading proof from '-'
+c parsed original proof with 233185150 added and 232839493 deleted clauses
+c parsing original proof took 1426.16 seconds and needed 2411 MB memory
+s VERIFIED
+c checked 233185150 clauses 163505 per second
+c resolved 9053221622 clauses 38.82 per checked clause
+c assigned 15810144695 literals 67.80 per checked clause
+c maximum-resident-set-size of 2411 MB
+c process-time of 1426.16 seconds (67.45 %)
+c wall-clock-time of 2114.42 seconds

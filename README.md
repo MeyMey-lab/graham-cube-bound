@@ -1,8 +1,14 @@
 # graham-cube-bound
 
-**Eiki Suzuki** · [Current supplement](COVER.md) · [Lean checks](Cover.lean) · [Integer verifier](cover.cjs) · [Reproduction archives](reproduction/)
+**Eiki Suzuki** · [Current supplement](TWO-TYPES.md) · [Lean checks](TwoTypes.lean) · [Integer verifier](two-types.cjs) · [Reproduction archives](reproduction/)
 
-The current computer-assisted bound is $N^* < 2^{2^{2203}}$ for arbitrary two-colourings of the edges of the complete graph on binary cube vertices. A checked cover of 83 signed candidates improves the guaranteed density in the parallel-edge argument. The preprint has **partial Lean formalization**. See [verification instructions](COVER.md#3-verification) and [correction](ERRATA.md).
+The current computer-assisted bound is $N^* < 2^{2^{2193}}$ for arbitrary two-colourings of the edges of the complete graph on binary cube vertices. A new three-row obstruction reduces the number of types requiring four rows from six to two. This preprint has **partial Lean formalization**. See [verification instructions and proof storage](TWO-TYPES.md#3-verification) and [correction](ERRATA.md).
+
+## Previous supplement (2203)
+
+**Eiki Suzuki** · [2203 supplement](COVER.md) · [Lean checks](Cover.lean) · [Integer verifier](cover.cjs) · [Reproduction archives](reproduction/)
+
+The previous computer-assisted bound was $N^* < 2^{2^{2203}}$ for arbitrary two-colourings of the edges of the complete graph on binary cube vertices. A checked cover of 83 signed candidates improves the guaranteed density in the parallel-edge argument. The preprint has **partial Lean formalization**. See [verification instructions](COVER.md#3-verification) and [correction](ERRATA.md).
 
 ## Previous supplement (2206)
 

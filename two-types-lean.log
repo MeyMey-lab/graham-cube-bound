@@ -1,0 +1,18 @@
+'Graham.TwoTypes.aligned' depends on axioms: [propext, Quot.sound]
+'Graham.TwoTypes.layerRect' depends on axioms: [propext, Quot.sound]
+'Graham.TwoTypes.degrees' does not depend on any axioms
+'Graham.TwoTypes.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.TwoTypes.parallelCap' depends on axioms: [propext, Quot.sound]
+'Graham.TwoTypes.sumCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.TwoTypes.localCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.TwoTypes.wingScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.TwoTypes.unscale' depends on axioms: [propext, Quot.sound]
+'Graham.TwoTypes.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.TwoTypes.fourChoices' depends on axioms: [propext]
+'Graham.TwoTypes.quarter' depends on axioms: [propext, Quot.sound]
+'Graham.TwoTypes.balance' depends on axioms: [propext, Quot.sound]
+'Graham.TwoTypes.gapOK' does not depend on any axioms
+'Graham.TwoTypes.budgetOK' does not depend on any axioms
+'Graham.TwoTypes.numeric' does not depend on any axioms
+'Graham.TwoTypes.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.TwoTypes.from_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
