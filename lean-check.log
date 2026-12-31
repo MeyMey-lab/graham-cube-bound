@@ -1,5 +1,0 @@
-'Graham.CrossClasses.arithmetic' does not depend on any axioms
-'Graham.CrossClasses.cap' does not depend on any axioms
-'Graham.CrossClasses.collision' depends on axioms: [propext, Quot.sound]
-'Graham.CrossClasses.from_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Graham.CrossClasses.partition' depends on axioms: [propext, Quot.sound]

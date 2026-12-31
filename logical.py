@@ -36,7 +36,7 @@ assert len(squares)==83
 opt=((0,1),(0,2),(0,3),(1,2))
 from math import comb,log2
 G=2**52
-for splice in (False,True):
+for splice in (True,):
   events=[set() for _ in range(116)]
   for square in squares.values():
     side=1 if square[0]^square[1]==1 else 2
@@ -66,4 +66,4 @@ for splice in (False,True):
   H=[1+sum(size(*v) for v in S) for S in events[1:]]
   W=10+sum((h+2)*2**(114-i)-1 for i,h in enumerate(H))+3*(2**115-1)
   print(splice, W,log2((2*W+1000)*comb(1407,280)**2),[(i+1,round(h*2**(114-i)/W,3)) for i,h in enumerate(H) if h*2**(114-i)>W/100])
-  pathlib.Path(str(splice)+'.json').write_text(json.dumps(H))
+  assert H==json.loads(read('budget.json')) and (2*W+1000)*comb(1407,280)**2 < 2**2189

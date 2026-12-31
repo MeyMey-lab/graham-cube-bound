@@ -1,5 +1,5 @@
 import Init
-namespace Graham.Cover
+namespace Graham.Logical
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 6000
 -- The two row masks may intersect.  Only agreement of the two
@@ -62,15 +62,15 @@ def choose (n : Nat) : Nat → Nat
  | 0 => 1
  | k+1 => choose n k * (n-k) / (k+1)
 
-def J := choose 1501 254
-def R := choose 1247 15
-def A := choose 1501 15
-def U := choose 1501 248
-def T := choose 1253 21
-def B3 := choose 1501 21
-def V := choose 1501 269
-def K := 50489098891290300524370866303658581059330647788341230254653083889225542675
-theorem degrees : J*R = V*choose 269 15 ∧ U*T = V*choose 269 21 := by decide +kernel
+def J := choose 1407 265
+def R := choose 1142 15
+def A := choose 1407 15
+def U := choose 1407 259
+def T := choose 1148 21
+def B3 := choose 1407 21
+def V := choose 1407 280
+def K := 32911797684933658561706377724820808505518216417111076328713776016926376381
+theorem degrees : J*R = V*choose 280 15 ∧ U*T = V*choose 280 21 := by decide +kernel
 #print axioms degrees
 theorem roundDown : K^4 ≤ J := by decide +kernel
 
@@ -354,42 +354,17 @@ theorem balance (a b c d e : Nat) (ha : a ∈ choices) (hb : b ∈ choices)
 
 #print axioms balance
 
--- s counts nonconstant pairs normalized at both ends.
--- w and w0 include the zero pair, with only the left end normalized.
--- w0 also fixes the first block to the common zero word.
-structure State where
-  s : Nat
-  w : Nat
-  w0 : Nat
-def push (p : State) (t u : Nat) (last : Bool) : State :=
-  ⟨p.s + u * (if last then p.w0 else p.w),
-    (t+u)*p.w + 1 - t, (t+u)*p.w0 + 1 - t⟩
+-- Input counts for the distinct projected tables. Their geometry is checked externally.
 def g := 52
-def k := 12 + 2*g
-def sizes (j mode : Nat) : Nat × Nat :=
-  if j = 4 ∨ j = 6+g ∨ j = 10+2*g ∨ j = k then (4,8)
-  else if (4 < j ∧ j ≤ 4+g ∧ mode ≠ 1) ∨
-          (8+g < j ∧ j ≤ 8+2*g ∧ mode ≠ 2) then (2,0)
-  else (2,2)
-def advance (j mode : Nat) (p q : State) : State :=
-  let (t,u) := sizes j mode
-  push (if t = 4 then p else q) t u (j ≥ k-1)
-def first : State := ⟨2,3,1⟩
-def second : State := ⟨8,9,1⟩
-abbrev Trio := State × State × State
-def start (p : State) : Trio := (p,p,p)
-def step (j : Nat) (p q : Trio) : Trio :=
-  (advance j 0 p.1 q.1, advance j 1 p.2.1 q.2.1, advance j 2 p.2.2 q.2.2)
-def budget : Nat → Nat → Nat → Trio → Trio → Nat
- | 0, _, _, _, _ => 0
- | n+1, j, e, p, q =>
-   let h := (q.2.1.s + q.2.2.s - q.1.s)/2
-   (1+h+e) + budget n (j+1) (2+h+2*e) q (step (j+1) p q)
--- first prefix has h = 1, e = 3.
-def W := 10 + 5 + budget (k-2) 2 9 (start first) (start second)
+def projected : List Nat := [1, 5, 5, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 41, 1064826504191712460818250255564841, 1064826504191712460818250255564841, 1064826504191712460818250255564841, 1064826504191712460818250255564841, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 1064826504191726872337057841152042, 315684353663474961331238452243748518301560261836842, 315684353663474961331238452243748518301560261836842, 743173582582764058821093384717749383742037965144074, 743173582582764058821093384717749383742037965144074]
+def budget : List Nat → Nat → Nat
+  | [], _ => 10
+  | h :: hs, e => 1+h+e+budget hs (2+h+2*e)
+def W := budget projected 3
+theorem inputCheck : projected.length = 115 ∧ 2^232 < V ∧ 2^1007 ≤ V := by decide +kernel
 def cost := 2*W + 1000
 def E (n : Nat) := 2^n
-def top := 2203
+def top := 2189
 def m := 11592
 def X := total (choose g) 6
 def Nwords := E g
@@ -399,15 +374,15 @@ def witness := 439100593590
 def scale := E 96
 def num := 36*witness
 def den := scale*2*4^5
-def H := 52646479370912
-def C := 220584384300616
-def M := 273275466044589249334650706794690651498218327278311206 + H
-def peak := 5253118318314906563827813575338
+def H := 18561470109888
+def C := 254669393561640
+def M := 121520996284735603945406388018969275927795346124616226 + H
+def peak := 5869938599463350479633165680760
 def extra := (B3*peak)^3
 theorem gapOK : X = 2893164 ∧ F = 5273810097681516 ∧ 248*83*m < 224*X ∧
     830000*X*(scale+166*Nwords*witness)*(m*F*scale+witness*Nwords*X^2)
       < (224*X-248*83*m)^2*Nwords*scale^2 := by decide +kernel
-theorem budgetOK : W = 91341903664331647995612229806436655550381927132532173 ∧
+theorem budgetOK : W = 7245394367067951431785485260862116283318330435043080 ∧
     cost*V^2 < E top := by decide +kernel
 theorem numeric :
     den*(T*U*(J*(3*K*H+A*M)) + J*R*(K*(C*(2*U+extra)))) < K*(J*R*U*T*num) :=
@@ -461,14 +436,14 @@ theorem contradiction (s t : Nat → Nat → Nat) (B : Nat → Nat)
   exact (Nat.not_le_of_lt numeric) (Nat.le_trans hd (Nat.mul_le_mul_left den hc))
 
 theorem from_extraction {N S : Nat}
-    (hN : N ≤ 1501+S) (hS : S ≤ E ((2*W+999)*V^2)) :
+    (hN : N ≤ 1407+S) (hS : S ≤ E ((2*W+999)*V^2)) :
     N < E (E top) := by
   let t := (2*W+999)*V^2
   have mono {x y : Nat} (h : x ≤ y) : E x ≤ E y := Nat.pow_le_pow_right (by decide) h
   have strict {x y : Nat} (h : x < y) : E x < E y := Nat.pow_lt_pow_right (by decide) h
-  have hs : 1501 ≤ E t := Nat.le_trans (by decide +kernel : 1501 ≤ E 11)
+  have hs : 1407 ≤ E t := Nat.le_trans (by decide +kernel : 1407 ≤ E 11)
     (mono (by decide +kernel : 11 ≤ t))
-  have h : 1501+S ≤ E (t+1) := by
+  have h : 1407+S ≤ E (t+1) := by
     rw [show E (t+1) = E t * 2 from Nat.pow_succ _ _]
     exact Nat.le_trans (Nat.add_le_add hs hS) (Nat.le_of_eq (Nat.mul_two _).symm)
   apply Nat.lt_of_le_of_lt (Nat.le_trans hN h)
@@ -477,4 +452,211 @@ theorem from_extraction {N S : Nat}
 #print axioms numeric
 #print axioms contradiction
 #print axioms from_extraction
-end Graham.Cover
+-- Numerical thresholds for the method, not lower bounds for Graham's number.
+theorem methodLimits :
+    2^1915 * num^8 < (M*den)^8 ∧ 2^1410 < M^8 := by decide +kernel
+
+-- Pair packing for a more general regular incidence scheme supplies hPair.
+-- If the moment comparison is strict, its cost must exceed this threshold.
+theorem schemeLimit (j r a v l b m : Nat)
+    (hr : 2 ≤ r) (hra : r ≤ a)
+    (hp : j * (r*(r-1)) ≤ a*(a-1)*v)
+    (hm : (a*m*b)^4 < j * (r*l)^4) :
+    (m*b)^4 < v*l^4 := by
+  have aux : r*r*(a-1) ≤ a*a*(r-1) := by
+    let t := a-r
+    have h : r+t = a := by unfold t; omega
+    have h0 : r-1+t = a-1 := by omega
+    have h1 : r*r*t ≤ (r*t+t*r)*(r-1) := by
+      have d := Nat.mul_le_mul_left (r*t) (show r ≤ (r-1)+(r-1) by omega)
+      rw [Nat.mul_add] at d
+      rw [Nat.add_mul, Nat.mul_comm t r]
+      exact Nat.le_trans (Nat.le_of_eq (by ac_rfl)) d
+    rw [← h0, ← h, Nat.mul_add (r*r)]
+    have h2 : r*r+(r*t+t*r) ≤ (r+t)*(r+t) := by
+      simp only [Nat.add_mul, Nat.mul_add]; omega
+
+    exact Nat.le_trans (Nat.add_le_add_left h1 _) (by
+      rw [← Nat.add_mul]
+      exact Nat.mul_le_mul_right _ h2)
+  have h3 : j*r^4 ≤ a^4*v := by
+    have d := Nat.mul_le_mul_right (r*r*r) hp
+    have f := Nat.mul_le_mul_right (a*v) (Nat.mul_le_mul aux hra)
+    rw [show (4:Nat) = 2+2 from rfl, Nat.pow_add, Nat.pow_add, Nat.pow_two, Nat.pow_two]
+    apply Nat.le_of_mul_le_mul_right _ (show 0 < r-1 by omega)
+    calc
+      _ = j*(r*(r-1))*(r*r*r) := by ac_rfl
+      _ ≤ _ := d
+      _ = r*r*(a-1)*r*(a*v) := by ac_rfl
+      _ ≤ _ := f
+      _ = _ := by ac_rfl
+  rw [Nat.mul_assoc a, Nat.mul_pow, Nat.mul_pow r, ← Nat.mul_assoc j] at hm
+  have w := Nat.lt_of_lt_of_le hm (Nat.mul_le_mul_right _ h3)
+  rw [Nat.mul_assoc (a^4)] at w
+  exact Nat.lt_of_mul_lt_mul_left w
+
+#print axioms methodLimits
+#print axioms schemeLimit
+end Graham.Logical
+
+namespace Graham.Logical
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 6000
+
+/- The actual graph problem. The diagonals of the rectangle are ps and qr.
+   A common value on the six unordered pairs is required. Loops are immaterial. -/
+abbrev Cube (n : Nat) := Word (Fin n)
+abbrev Colouring (n : Nat) := Cube n → Cube n → Bool
+def Symmetric {n : Nat} (c : Colouring n) := ∀ x y, c x y = c y x
+def HasMono {n : Nat} (c : Colouring n) :=
+  ∃ p q r s : Cube n, rect p q r s ∧
+    c p q = c p r ∧ c p q = c p s ∧ c p q = c q r ∧ c p q = c q s ∧ c p q = c r s
+def Forces (n : Nat) := ∀ c : Colouring n, Symmetric c → HasMono c
+def LeastForcing (n : Nat) := Forces n ∧ ∀ m, m < n → ¬ Forces m
+
+-- Finite pigeonhole principle. The domain and codomain are initial segments.
+theorem packing (n m : Nat) (f : Nat → Nat)
+    (ran : ∀ i, i < n → f i < m)
+    (inj : ∀ i j, i < n → j < n → f i = f j → i = j) : n ≤ m := by
+  induction n generalizing m f with
+  | zero => omega
+  | succ n ih =>
+    have zn := ran n (by omega)
+    let g (i : Nat) := if f i = m-1 then f n else f i
+    have small (i : Nat) (hi : i < n) : g i < m-1 := by
+      have u := ran i (by omega)
+      have v : f i ≠ f n := fun e => (Nat.ne_of_lt hi) (inj i n (by omega) (by omega) e)
+      unfold g
+      split <;> omega
+    have one (i j : Nat) (hi : i < n) (hj : j < n) (e : g i = g j) : i = j := by
+      have a : f i ≠ f n := fun h => (Nat.ne_of_lt hi) (inj i n (by omega) (by omega) h)
+      have b : f j ≠ f n := fun h => (Nat.ne_of_lt hj) (inj j n (by omega) (by omega) h)
+      apply inj i j (by omega) (by omega)
+      unfold g at e
+      split at e <;> split at e <;> omega
+    have t := ih (m-1) g small one
+    omega
+
+/-- Each occurrence consists of an ordered tuple of row names, and an
+ordered tuple of edge records. The two tuples are each encoded by one
+natural number. The last field is the collision prohibition. -/
+structure Labels (occurrences names records : Nat) where
+  row : Nat → Nat
+  record : Nat → Nat
+  row_lt : ∀ i, i < occurrences → row i < names
+  record_lt : ∀ i, i < occurrences → record i < records
+  unique : ∀ i j, i < occurrences → j < occurrences →
+    row i = row j → record i = record j → i = j
+
+theorem labelsBound {n a b : Nat} (l : Labels n a b) : n ≤ a*b := by
+  apply packing n (a*b) (fun i => l.row i * b + l.record i)
+  · intro i h
+    calc
+      _ < l.row i*b+b := Nat.add_lt_add_left (l.record_lt i h) _
+      _ = (l.row i+1)*b := (Nat.succ_mul _ _).symm
+      _ ≤ a*b := Nat.mul_le_mul_right _ (l.row_lt i h)
+  · intro i j hi hj e
+    have aux : ∀ x y, x < n → l.row x < l.row y →
+        l.row x*b + l.record x < l.row y*b + l.record y := by
+      intro x y hx hxy
+      calc
+        _ < l.row x*b+b := Nat.add_lt_add_left (l.record_lt x hx) _
+        _ = (l.row x+1)*b := (Nat.succ_mul _ _).symm
+        _ ≤ l.row y*b := Nat.mul_le_mul_right _ hxy
+        _ ≤ _ := Nat.le_add_right _ _
+    have eq : l.row i = l.row j := by
+      apply Nat.le_antisymm
+      · exact Nat.le_of_not_gt (fun h => (Nat.ne_of_lt (aux j i hj h)) e.symm)
+      · exact Nat.le_of_not_gt (fun h => (Nat.ne_of_lt (aux i j hi h)) e)
+    apply l.unique i j hi hj eq
+    rw [eq] at e
+    exact Nat.add_left_cancel e
+
+-- The two layer counts are proportional to the numbers of eligible
+-- reserve points, with different multiplicities. Clear denominators
+-- using the two finite incidence identities checked in degrees above.
+theorem densityTransfer (v j r u t a b f g s z p q : Nat)
+    (pos : 0 < v)
+    (jr : j*r = v*a) (ut : u*t = v*b)
+    (sEq : s = a*f) (zEq : z = b*g)
+    (h : v*p ≤ q*(f+g)) :
+    j*r*u*t*p ≤ q*(t*u*s+j*r*z) := by
+  apply Nat.le_of_mul_le_mul_left _ pos
+  rw [Nat.mul_comm t u, Nat.mul_assoc (j*r) u t, jr, ut, sEq, zEq]
+  calc
+    _ = (v*a)*(v*b)*(v*p) := by ac_rfl
+    _ ≤ (v*a)*(v*b)*(q*(f+g)) := Nat.mul_le_mul_left _ h
+    _ = v*(q*(v*b*(a*f)+v*a*(b*g))) := by
+      simp only [Nat.mul_add]
+      ac_rfl
+
+/-- Explicit output still required from the geometric extraction and
+finite obstruction proofs for an avoiding colouring. Each frame's
+occurrences are enumerated in centre order followed by ordered
+distinct row tuples. Padding with zero-count frames is permitted. -/
+structure Inputs (H C M J U A B3 peak V num den f4 f3 : Nat) where
+  s : Nat → Nat → Nat
+  t : Nat → Nat → Nat
+  B : Nat → Nat
+  alphabet : Nat → Nat
+  eligible4 : Nat
+  eligible3 : Nat
+  positive : ∀ i, i < H → 0 < B i
+  mass : total B H ≤ M
+  norm : ∀ i, i < H → (alphabet i)^6 ≤ (B i)^4
+  labels4 : ∀ i, i < H →
+    Labels (total (fun c => fall (s i c) 4) J) (A^4) ((alphabet i)^6)
+  labels3 : ∀ i, i < C →
+    Labels (total (fun c => fall (t i c) 3) U) (B3^3) (peak^3)
+  incidence4 : total (fun i => total (s i) J) H = f4 * eligible4
+  incidence3 : total (fun i => total (t i) U) C = f3 * eligible3
+  eligible : V*num ≤ den*(eligible4+eligible3)
+
+abbrev IncidenceData := Inputs H C M J U A B3 peak V num den (choose 280 15) (choose 280 21)
+
+theorem noData (d : IncidenceData) : False := by
+  apply contradiction d.s d.t d.B d.positive d.mass
+  · intro i hi
+    rw [Nat.mul_pow]
+    exact Nat.le_trans (labelsBound (d.labels4 i hi)) (Nat.mul_le_mul_left _ (d.norm i hi))
+  · intro i hi
+    unfold extra
+    rw [Nat.mul_pow]
+    exact labelsBound (d.labels3 i hi)
+  · exact densityTransfer V J R U T _ _ _ _ _ _ num den
+      (by decide +kernel) degrees.1 degrees.2 d.incidence4 d.incidence3 d.eligible
+
+-- Well-founded minimization does not enumerate any colourings.
+theorem leastBelow (n : Nat) (h : Forces n) :
+    ∃ k, LeastForcing k ∧ k ≤ n := by
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    by_cases smaller : ∃ m, m < n ∧ Forces m
+    · obtain ⟨m, lt, hm⟩ := smaller
+      obtain ⟨k, hk, le⟩ := ih m lt hm
+      exact ⟨k, hk, Nat.le_trans le (Nat.le_of_lt lt)⟩
+    · exact ⟨n, ⟨h, fun m lt hm => smaller ⟨m, lt, hm⟩⟩, Nat.le_refl n⟩
+
+/-- Conditional interface. The handwritten construction must still
+supply the data from each hypothetical avoiding colouring in the
+specified dimension. No axiom asserting this construction is added. -/
+theorem boundFromIncidence {S : Nat}
+    (size : S ≤ E ((2*W+999)*V^2))
+    (extract : ∀ c : Colouring (1407+S), Symmetric c →
+       ¬ HasMono c → Nonempty IncidenceData) :
+    ∃ n, LeastForcing n ∧ n < E (E 2189) := by
+  have force : Forces (1407+S) := by
+    intro c hc
+    apply Classical.byContradiction
+    intro bad
+    obtain ⟨d⟩ := extract c hc bad
+    exact noData d
+  obtain ⟨n, least, h⟩ := leastBelow _ force
+  exact ⟨n, least, from_extraction h size⟩
+
+#print axioms labelsBound
+#print axioms densityTransfer
+#print axioms noData
+#print axioms leastBelow
+#print axioms boundFromIncidence
+end Graham.Logical

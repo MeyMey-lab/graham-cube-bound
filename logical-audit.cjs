@@ -60,7 +60,7 @@ assert.equal(reps.size,83)
 const opts=[[0,1],[0,2],[0,3],[1,2]]
 const root=[...opts,...opts.map(([a,b])=>[b,a]),[0,0]]
 const G=2n**52n
-const H=JSON.parse(fs.readFileSync("True.json","utf8").replace(/[0-9]+/g,'"$&"')).map(BigInt)
+const H=JSON.parse(fs.readFileSync("budget.json","utf8").replace(/[0-9]+/g,'"$&"')).map(BigInt)
 const stages=[1,2,4,56,60,112,114]
 const data=stages.map(()=>new Map())
 for (const [a,b,c,d] of reps.values()){
@@ -105,4 +105,4 @@ for(let j=1n;j<=280n;j++)V=V*(1408n-j)/j
 assert.equal(W,7245394367067951431785485260862116283318330435043080n)
 assert((2n*W+1000n)*V**2n<2n**2189n)
 console.log("115 budgets, dimension PASS",W)
-assert.deepEqual(fs.readFileSync('Logical.lean','utf8').match(/def projected : List Nat := (\[.*?\])/)[1].match(/[0-9]+/g).map(BigInt),H)
+assert.deepEqual(fs.readFileSync('FinalBound.lean','utf8').match(/def projected : List Nat := (\[.*?\])/)[1].match(/[0-9]+/g).map(BigInt),H)

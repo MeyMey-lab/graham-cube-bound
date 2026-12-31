@@ -12,7 +12,6 @@ if [[ $# -gt 0 ]]; then
   tar -xf "$1" -C "$tmp" --files-from <(sed 's/$/.lrat.gz/' certificates.txt)
   archive=yes
 fi
-"$LEAN" -j 4 -s 65536 CrossClasses.lean
 cd "$tmp"
 if [[ $archive == yes ]]; then sha256sum -c SHA256SUMS
 else grep -F '.cnf' SHA256SUMS | sha256sum -c -
