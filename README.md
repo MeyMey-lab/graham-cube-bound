@@ -1,8 +1,20 @@
 # graham-cube-bound
 
-**Eiki Suzuki** · [Current supplement](TWO-TYPES.md) · [Lean checks](TwoTypes.lean) · [Integer verifier](two-types.cjs) · [Reproduction archives](reproduction/)
+**Eiki Suzuki** · [Current supplement](LOGICAL.md) · [Lean checks](Logical.lean) · [Counting verifier](logical-audit.cjs) · [Reproduction archives](reproduction/)
 
-The current computer-assisted bound is $N^* < 2^{2^{2193}}$ for arbitrary two-colourings of the edges of the complete graph on binary cube vertices. A new three-row obstruction reduces the number of types requiring four rows from six to two. This preprint has **partial Lean formalization**. See [verification instructions and proof storage](TWO-TYPES.md#3-verification) and [correction](ERRATA.md).
+The current computer-assisted bound is $N^* < 2^{2^{2189}}$ for arbitrary two-colourings of all unordered pairs of distinct vertices of the binary cube. The proof delays comparisons until the last differing logical block is complete and joins two overlapping restrictions of the colouring.
+
+The proof has **partial Lean formalization**. The extraction and the argument joining the two restrictions are proved by hand. The finite obstructions use external certificates. See the [reproduction steps](LOGICAL.md#counts-and-verification), [Lean output](Logical.log) and [correction to earlier work](ERRATA.md).
+
+## Previous supplement (2192)
+
+[Restricting the reserve tables](PROJECTED.md) counts only projected pairs needed by candidate configurations. See [Lean checks](Projected.lean) and the [integer verifier](projected-check.cjs).
+
+## Previous supplement (2193)
+
+**Eiki Suzuki** · [2193 supplement](TWO-TYPES.md) · [Lean checks](TwoTypes.lean) · [Integer verifier](two-types.cjs) · [Reproduction archives](reproduction/)
+
+The previous computer-assisted bound was $N^* < 2^{2^{2193}}$ for arbitrary two-colourings of the edges of the complete graph on binary cube vertices. A new three-row obstruction reduces the number of types requiring four rows from six to two. This preprint has **partial Lean formalization**. See [verification instructions and proof storage](TWO-TYPES.md#3-verification) and [correction](ERRATA.md).
 
 ## Previous supplement (2203)
 

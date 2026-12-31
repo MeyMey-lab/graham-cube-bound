@@ -1,0 +1,20 @@
+'Graham.Projected.aligned' depends on axioms: [propext, Quot.sound]
+'Graham.Projected.layerRect' depends on axioms: [propext, Quot.sound]
+'Graham.Projected.degrees' does not depend on any axioms
+'Graham.Projected.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Projected.parallelCap' depends on axioms: [propext, Quot.sound]
+'Graham.Projected.sumCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Projected.localCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Projected.wingScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Projected.unscale' depends on axioms: [propext, Quot.sound]
+'Graham.Projected.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Projected.fourChoices' depends on axioms: [propext]
+'Graham.Projected.quarter' depends on axioms: [propext, Quot.sound]
+'Graham.Projected.balance' depends on axioms: [propext, Quot.sound]
+'Graham.Projected.gapOK' does not depend on any axioms
+'Graham.Projected.budgetOK' does not depend on any axioms
+'Graham.Projected.numeric' does not depend on any axioms
+'Graham.Projected.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Projected.from_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graham.Projected.methodLimits' does not depend on any axioms
+'Graham.Projected.schemeLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
